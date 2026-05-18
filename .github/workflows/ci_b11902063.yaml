@@ -10,10 +10,14 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  checks: write
 
 jobs:
   ci:
     runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -40,7 +44,7 @@ jobs:
 
       - name: Publish test results to GitHub Actions
         if: always()
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@v3
         with:
           name: vitest
           path: reports/vitest-junit.xml
