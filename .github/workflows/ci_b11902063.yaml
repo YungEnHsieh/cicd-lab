@@ -1,4 +1,4 @@
-name: CI 12345678
+name: CI b11902063
 
 on:
   push:
@@ -44,7 +44,7 @@ jobs:
         with:
           name: vitest
           path: reports/vitest-junit.xml
-          reporter: junit
+          reporter: java-junit
 
       - name: Upload test report artifact
         if: always()
